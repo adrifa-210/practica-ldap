@@ -20,6 +20,14 @@ La infraestructura está definida en [Vagrantfile](Vagrantfile) utilizando la bo
 
 ![Despliegue inicial con vagrant up](docs/img/2026-12/vagrant_up.png)
 
+Verificación de resolución DNS de `ldap.adrian.test` desde la máquina `negocio`:
+
+```bash
+nslookup ldap.adrian.test
+```
+
+![Resolución DNS de ldap.adrian.test desde negocio](docs/img/2026-12/nslookup_ldap.png)
+
 ---
 
 ## 2. Instalación y Configuración Base de OpenLDAP (`slapd`)
