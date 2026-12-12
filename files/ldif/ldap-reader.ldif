@@ -1,0 +1,6 @@
+dn: cn=ldap-reader,dc=adrian,dc=test
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: ldap-reader
+description: Cuenta de consulta LDAP para Apache
+userPassword: {SSHA}HPsr/VjuKhKQIIx3MEDfyAGhqvLP8EAr
