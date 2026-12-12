@@ -33,4 +33,21 @@ $TTL 86400
 8   IN PTR ldap.adrian.test.
 EOF
 
+cat > /etc/bind/named.conf.options <<'EOF'
+options {
+  directory "/var/cache/bind";
+  recursion yes;
+  allow-query { any; };
+  forwarders {
+    8.8.8.8;
+    1.1.1.1;
+  };
+  dnssec-validation auto;
+  listen-on-v6 { none; };
+};
+EOF
+
+echo 'OPTIONS="-u bind -4"' > /etc/default/named
+
 named-checkconf && systemctl restart bind9
+printf "search adrian.test\nnameserver 192.168.57.5\nnameserver 8.8.8.8\n" > /etc/resolv.conf
